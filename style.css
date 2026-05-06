@@ -1,0 +1,140 @@
+:root {
+  --primary: #0A6BAA;
+  --secondary: #00BCD4;
+  --accent: #E3F4FB;
+  --success: #27AE60;
+  --dark: #0D1B2A;
+  --light: #F7FBFE;
+  --text: #2C3E50;
+}
+
+/* --- Global Reset --- */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body { 
+  font-family: 'DM Sans', sans-serif; 
+  background: #fff; 
+  color: var(--text); 
+  overflow-x: hidden;
+  font-size: 18px; /* تكبير الخط الأساسي */
+}
+
+/* --- Layout & Grid Fix (العرض الكامل) --- */
+.container {
+  width: 100%;
+  padding-right: 25px;
+  padding-left: 25px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 100% !important;
+    padding-left: 5% !important;
+    padding-right: 5% !important;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+/* --- Topbar --- */
+.topbar { background: var(--dark); color: rgba(255,255,255,0.75); font-size: 1rem; padding: 0.8rem 0; }
+.topbar a { color: rgba(255,255,255,0.75); text-decoration: none; transition: 0.3s; }
+.topbar a:hover { color: var(--secondary); }
+.emergency-badge { background: #e74c3c; color: #fff; padding: 5px 15px; border-radius: 4px; font-weight: 700; font-size: 0.9rem; }
+
+/* --- Navbar --- */
+.navbar { background: #fff; border-bottom: 1px solid #e8f4fd; padding: 1.5rem 0; box-shadow: 0 2px 20px rgba(10,107,170,0.08); }
+.navbar-brand { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--primary) !important; text-decoration: none; font-weight: bold; }
+.navbar-brand span { color: var(--secondary); }
+.nav-link { color: var(--text) !important; font-weight: 600; font-size: 1.15rem; text-decoration: none; padding: 0.5rem 1.2rem; transition: 0.3s; }
+.btn-appt { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 0.9rem 2.2rem; font-weight: 600; font-size: 1.1rem; cursor: pointer; display: inline-block; text-decoration: none; transition: 0.3s; }
+.btn-appt:hover { background: var(--secondary); transform: translateY(-2px); }
+
+/* --- Hero Section --- */
+.hero { background: linear-gradient(135deg, var(--dark) 0%, #0d3860 100%); min-height: 85vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 5rem 0; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.8rem, 6vw, 5.5rem); color: #fff; line-height: 1.1; margin-bottom: 2rem; }
+.hero h1 em { color: var(--secondary); font-style: italic; }
+.hero p { color: rgba(255,255,255,0.85); font-size: 1.3rem; line-height: 1.8; max-width: 650px; margin-bottom: 3.5rem; }
+
+.btn-hero-primary { background: var(--secondary); color: var(--dark); font-weight: 700; border-radius: 12px; padding: 1.3rem 3.5rem; font-size: 1.2rem; text-decoration: none; display: inline-block; margin-right: 1.5rem; transition: 0.3s; }
+.btn-hero-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); border-radius: 12px; padding: 1.2rem 3rem; font-weight: 600; font-size: 1.1rem; text-decoration: none; display: inline-block; transition: 0.3s; }
+.btn-hero-primary:hover { background: #fff; transform: translateY(-3px); }
+.btn-hero-ghost:hover { border-color: var(--secondary); color: var(--secondary); }
+
+/* --- Statistics Cards --- */
+.hero-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+.hero-stat-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2.5rem; text-align: center; backdrop-filter: blur(10px); }
+.hero-stat-card .number { font-family: 'DM Serif Display', serif; font-size: 2.8rem; color: var(--secondary); display: block; }
+.hero-stat-card .label { font-size: 1.1rem; color: rgba(255,255,255,0.7); margin-top: 8px; }
+
+/* --- Services & Doctors --- */
+.services { background: var(--light); padding: 8rem 0; }
+.sec-title { font-family: 'DM Serif Display', serif; font-size: 3.5rem; color: var(--dark); margin: 1rem 0 3rem; }
+.service-card { background: #fff; border-radius: 20px; padding: 3rem; border: 1px solid #e8f4fd; height: 100%; transition: 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.02); }
+.service-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 15px 45px rgba(10,107,170,0.1); }
+.service-card h6 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--dark); }
+.service-card p { font-size: 1.15rem; color: #667788; }
+
+.doctors { padding: 8rem 0; }
+.doc-card { text-align: center; margin-bottom: 3rem; }
+.doc-avatar { width: 160px; height: 160px; border-radius: 50%; background: var(--accent); border: 5px solid var(--primary); margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center; font-size: 4.5rem; transition: 0.3s; }
+.doc-card h6 { font-size: 1.6rem; font-weight: 700; }
+.btn-doc { border: 2px solid var(--primary); color: var(--primary); padding: 12px 30px; border-radius: 50px; font-weight: 700; text-decoration: none; display: inline-block; margin-top: 1.5rem; transition: 0.3s; }
+.btn-doc:hover { background: var(--primary); color: #fff; }
+
+/* --- Appointment Form --- */
+.appointment { background: linear-gradient(135deg, var(--primary) 0%, #0d4a80 100%); padding: 8rem 0; color: #fff; }
+.appointment h2 { font-family: 'DM Serif Display', serif; font-size: 3.5rem; margin-bottom: 2.5rem; }
+.appointment .form-control, .appointment .form-select { 
+  background: rgba(255,255,255,0.12) !important; 
+  border: 1px solid rgba(255,255,255,0.3) !important; 
+  color: #fff !important; 
+  padding: 1.3rem; 
+  margin-bottom: 1.5rem; 
+  width: 100%; 
+  border-radius: 12px; 
+  font-size: 1.15rem;
+}
+.appointment .form-select option { background: var(--dark); }
+.btn-submit { background: var(--secondary); color: var(--dark); font-weight: 800; border-radius: 12px; padding: 1.4rem; width: 100%; border: none; cursor: pointer; font-size: 1.3rem; transition: 0.3s; }
+.btn-submit:hover { background: #fff; transform: scale(1.02); }
+
+/* --- Footer (Fixed) --- */
+footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 6rem 0 3rem; border-top: 1px solid rgba(255,255,255,0.05); }
+footer h5 { font-family: 'DM Serif Display', serif; color: #fff; margin-bottom: 2.5rem; font-size: 1.7rem; position: relative; }
+footer h5::after { content: ''; position: absolute; left: 0; bottom: -10px; width: 50px; height: 3px; background: var(--secondary); }
+footer a { color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 1.2rem; font-size: 1.15rem; transition: 0.3s; }
+footer a:hover { color: var(--secondary); padding-left: 8px; }
+
+.emergency-box { 
+  background: rgba(231,76,60,0.12); 
+  border: 1px solid rgba(231,76,60,0.3); 
+  border-radius: 20px; 
+  padding: 2.5rem; 
+  text-align: center;
+}
+.emergency-box .number { font-size: 2.5rem; font-weight: 800; color: #e74c3c; display: block; margin-top: 10px; }
+
+/* --- Responsive --- */
+@media (max-width: 991px) {
+  .hero, .services, .doctors, .appointment, footer { text-align: center; }
+  footer h5::after { left: 50%; transform: translateX(-50%); }
+  .btn-hero-primary { margin: 0 0 1.5rem 0; width: 100%; }
+  .btn-hero-ghost { width: 100%; }
+  .hero-cards-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 3rem; }
+  .sec-title { font-size: 2.8rem; }
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
